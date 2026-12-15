@@ -18,7 +18,7 @@ export function ProjectCaseStudyTemplate({
   project,
   otherProjects,
 }: ProjectCaseStudyTemplateProps) {
-  const showTopCover = project.showcase.kind !== "ocean-query-demo";
+  const showTopCover = project.showcase?.kind !== "ocean-query-demo";
 
   return (
     <article className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
@@ -99,48 +99,50 @@ export function ProjectCaseStudyTemplate({
       )}
 
       {/* Project-specific interactive or visual module */}
-      <div className="mt-8">
-        {project.showcase.kind === "analogy-walkthrough" && (
-          <AnalogyWalkthrough
-            title={project.showcase.sectionTitle}
-            subtitle={project.showcase.sectionSubtitle}
-            steps={project.showcase.steps}
-          />
-        )}
+      {project.showcase && (
+        <div className="mt-8">
+          {project.showcase.kind === "analogy-walkthrough" && (
+            <AnalogyWalkthrough
+              title={project.showcase.sectionTitle}
+              subtitle={project.showcase.sectionSubtitle}
+              steps={project.showcase.steps}
+            />
+          )}
 
-        {project.showcase.kind === "continuity-compare" && (
-          <ContinuityExamplePanel
-            title={project.showcase.sectionTitle}
-            subtitle={project.showcase.sectionSubtitle}
-            example={project.showcase.example}
-          />
-        )}
+          {project.showcase.kind === "continuity-compare" && (
+            <ContinuityExamplePanel
+              title={project.showcase.sectionTitle}
+              subtitle={project.showcase.sectionSubtitle}
+              example={project.showcase.example}
+            />
+          )}
 
-        {project.showcase.kind === "ocean-query-demo" && (
-          <OceanQueryDemoPanel
-            title={project.showcase.sectionTitle}
-            subtitle={project.showcase.sectionSubtitle}
-            demo={project.showcase.demo}
-            asset={project.asset}
-          />
-        )}
+          {project.showcase.kind === "ocean-query-demo" && (
+            <OceanQueryDemoPanel
+              title={project.showcase.sectionTitle}
+              subtitle={project.showcase.sectionSubtitle}
+              demo={project.showcase.demo}
+              asset={project.asset}
+            />
+          )}
 
-        {project.showcase.kind === "platform-overview" && (
-          <PlatformOverviewPanel
-            title={project.showcase.sectionTitle}
-            subtitle={project.showcase.sectionSubtitle}
-            overview={project.showcase.overview}
-          />
-        )}
+          {project.showcase.kind === "platform-overview" && (
+            <PlatformOverviewPanel
+              title={project.showcase.sectionTitle}
+              subtitle={project.showcase.sectionSubtitle}
+              overview={project.showcase.overview}
+            />
+          )}
 
-        {project.showcase.kind === "morrow-concept-journal" && (
-          <MorrowCarouselSection
-            title={project.showcase.sectionTitle}
-            subtitle={project.showcase.sectionSubtitle}
-            showcase={project.showcase.showcase}
-          />
-        )}
-      </div>
+          {project.showcase.kind === "morrow-concept-journal" && (
+            <MorrowCarouselSection
+              title={project.showcase.sectionTitle}
+              subtitle={project.showcase.sectionSubtitle}
+              showcase={project.showcase.showcase}
+            />
+          )}
+        </div>
+      )}
 
       {/* Narrative field notes + highlights */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">

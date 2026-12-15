@@ -9,20 +9,20 @@ import { SelectedWorkSection } from "@/components/home/SelectedWorkSection";
 import { experienceTimeline, technologyMap } from "@/content/experience";
 import { labExperiments } from "@/content/lab";
 import {
-  getFeaturedResearchProject,
+  getFeaturedResearchProjects,
   getInDevelopmentProject,
   getSelectedWorkProjects,
 } from "@/content/projects";
 
 export default function HomePage() {
-  const featuredProject = getFeaturedResearchProject();
+  const [featuredProject, ...additionalResearch] = getFeaturedResearchProjects();
   const selectedProjects = getSelectedWorkProjects();
   const morrowProject = getInDevelopmentProject();
 
   return (
     <>
       <HeroDeskSection />
-      <FeaturedResearchSection project={featuredProject} />
+      <FeaturedResearchSection project={featuredProject} additionalResearch={additionalResearch} />
       <SelectedWorkSection projects={selectedProjects} />
       <MorrowPreviewSection project={morrowProject} />
       <ExperienceSection items={experienceTimeline} />

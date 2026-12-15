@@ -12,7 +12,7 @@ export const labExperiments: LabExperiment[] = [
     technologies: ["TypeScript", "SVG Geometry", "Linear Algebra"],
     links: {
       live: "",
-      repo: "",
+      repo: "https://github.com/abhinaya249/Quantum_State_Visualizer",
     },
   },
   {
@@ -28,5 +28,25 @@ export const labExperiments: LabExperiment[] = [
       live: "",
       repo: "",
     },
+  },
+  {
+    id: "secret-msg",
+    fieldCode: "LAB-03",
+    title: "Secret Msg",
+    statusBadge: "One-Day Build",
+    summary: "A secret-message project built in one day for a fun night at a resort during a team outing.",
+    focusArea: "Team Outing",
+    technologies: [],
+    links: { repo: "https://github.com/abhinaya2006/Secret_msg" },
+  },
+  {
+    id: "billtracker",
+    fieldCode: "LAB-04",
+    title: "BillTracker",
+    statusBadge: "Side Project",
+    summary: "A tool I built for my roommates to track our electricity bills and see how much we’re paying.",
+    focusArea: "Shared Household",
+    technologies: [],
+    links: { repo: "https://github.com/abhinaya2006/billtracker" },
   },
 ];

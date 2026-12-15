@@ -58,28 +58,14 @@ export function OceanQueryDemoPanel({
               {demo.responseBody}
             </p>
 
-            <div className="mt-4 overflow-x-auto border border-ink/30 bg-cream-card">
-              <table className="w-full text-left font-mono text-xs">
-                <thead className="border-b border-ink/20 bg-cream-dark/60 text-ink-muted">
-                  <tr>
-                    <th className="px-3 py-2">Float ID</th>
-                    <th className="px-3 py-2">Position</th>
-                    <th className="px-3 py-2">Depth</th>
-                    <th className="px-3 py-2">Sample Reading</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-ink/15 text-ink">
-                  {demo.sampleReadings.map((row) => (
-                    <tr key={row.floatId}>
-                      <td className="px-3 py-2 font-semibold text-teal-dark">{row.floatId}</td>
-                      <td className="px-3 py-2">{row.region}</td>
-                      <td className="px-3 py-2">{row.depth}</td>
-                      <td className="px-3 py-2">{row.reading}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <h4 className="mt-4 font-mono text-xs font-semibold uppercase tracking-wider text-teal-dark">
+              Provenance Trail
+            </h4>
+            <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm text-ink-muted">
+              {demo.provenanceSteps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
           </div>
         </div>
 

@@ -3,7 +3,8 @@ export type ProjectSlug =
   | "screenplay-generator"
   | "floatchat"
   | "momentum"
-  | "morrow-and-mint";
+  | "morrow-and-mint"
+  | "duende";
 
 export type ProjectCategory = "featured-research" | "selected-work" | "in-development";
 
@@ -12,7 +13,8 @@ export type CoverIllustrationKind =
   | "screenplay-script"
   | "ocean-floats"
   | "momentum-grid"
-  | "morrow-cafe";
+  | "morrow-cafe"
+  | "beverage-study";
 
 export interface ProjectLinks {
   live?: string;
@@ -56,12 +58,7 @@ export interface OceanQueryDemo {
   filtersApplied: string[];
   responseHeadline: string;
   responseBody: string;
-  sampleReadings: Array<{
-    floatId: string;
-    region: string;
-    depth: string;
-    reading: string;
-  }>;
+  provenanceSteps: string[];
 }
 
 export interface PlatformFeature {
@@ -165,7 +162,7 @@ export interface ProjectEntry {
   asset: ProjectAsset;
   links: ProjectLinks;
   sections: ProjectSection[];
-  showcase: ProjectShowcase;
+  showcase?: ProjectShowcase;
 }
 
 export interface LabExperiment {

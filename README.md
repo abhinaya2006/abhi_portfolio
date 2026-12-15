@@ -39,7 +39,7 @@ npm run build
 npm run start
 ```
 
-`npm run build` compiles the production bundle and verifies all static routes (`/`, `/projects/cognitive-cross-pollination`, `/projects/screenplay-generator`, `/projects/floatchat`, `/projects/momentum`, `/projects/morrow-and-mint`). `npm run start` serves the production build locally on [http://localhost:3000](http://localhost:3000).
+`npm run build` compiles the production bundle and prerenders the homepage and all six case studies. `npm run start` serves the production build locally on [http://localhost:3000](http://localhost:3000).
 
 ## Public Routes
 
@@ -49,14 +49,15 @@ npm run start
 - `/projects/floatchat` — Ocean-data case study with sample query, system response, and screenshot placeholder frame.
 - `/projects/momentum` — Sustainability platform case study with architecture and feature overview.
 - `/projects/morrow-and-mint` — In-development showcase with a whimsical build journal and a manual concept preview carousel (**Café spending** and **Town ledger**).
+- `/projects/duende` — Solo research on adaptive beverage recommendations and a proposed What-If Simulator.
 
 ## Editing Content & Assets
 
 All copy, links, sample data, and asset slots live in `src/content/`:
 
 - `src/content/site.ts` — Site title, intro copy, desk hotspots, navigation, about principles, and contact links.
-- `src/content/projects.ts` — All five case study entries, optional links, placeholder captions, and interactive showcase data.
-- `src/content/lab.ts` — Compact Lab cards (`Quantum State Visualizer` and `Fake News & Stance Detection`).
+- `src/content/projects.ts` — All six case study entries, optional links, placeholder captions, and interactive showcase data.
+- `src/content/lab.ts` — Compact Lab cards for Quantum State Visualizer, Fake News & Stance Detection, Secret Msg, and BillTracker.
 - `src/content/experience.ts` — Experience timeline entries and grouped technology map linked to projects.
 
 Leave optional link fields blank (`""`) to keep their action buttons hidden until real URLs exist. Leave `asset.src` blank (`""`) to display the intentional illustrated cover placeholder.

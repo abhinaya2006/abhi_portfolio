@@ -6,9 +6,10 @@ import { OptionalLinkButtons } from "@/components/shared/OptionalLinkButtons";
 
 interface FeaturedResearchSectionProps {
   project: ProjectEntry;
+  additionalResearch: ProjectEntry[];
 }
 
-export function FeaturedResearchSection({ project }: FeaturedResearchSectionProps) {
+export function FeaturedResearchSection({ project, additionalResearch }: FeaturedResearchSectionProps) {
   return (
     <section id="featured-research" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -79,6 +80,23 @@ export function FeaturedResearchSection({ project }: FeaturedResearchSectionProp
           </div>
         </div>
       </article>
+
+      {additionalResearch.map((entry) => (
+        <article key={entry.slug} className="notebook-card-sm mt-5 flex flex-wrap items-center justify-between gap-4 p-5">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-wider text-teal">{entry.fieldCode}</p>
+            <h3 className="mt-1 font-serif text-xl font-semibold text-ink">{entry.title}</h3>
+            <p className="mt-1 text-sm text-ink-muted">{entry.subtitle}</p>
+          </div>
+          <Link
+            href={`/projects/${entry.slug}`}
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-teal underline underline-offset-4"
+          >
+            Read the {entry.title} case study
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </article>
+      ))}
     </section>
   );
 }

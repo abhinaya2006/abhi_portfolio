@@ -8,16 +8,17 @@ The portfolio follows an **illustrated field-notebook** aesthetic built on:
 - **Surface Treatment**: Subtle CSS drafting gridlines, `1.5px` ink borders, and crisp offset notebook shadows (`4px 4px 0px #181816`).
 - **Typography**: `Fraunces` (editorial headings), `Plus Jakarta Sans` (body copy), and `JetBrains Mono` (field codes, indices, badges, and ledger tables) configured via `next/font/google` in `src/app/layout.tsx`.
 
-## Page Map (6 Public Pages)
+## Page Map (7 Public Pages)
 
 | Route | Role | Key Structure & Contents |
 | --- | --- | --- |
 | `/` | Homepage | Split desk hero (intro left, illustrated desk right on desktop; intro then desk on mobile) with links from the notebook, ocean chart, and miniature café; Featured Research (`Zero-Shot Cognitive Cross-Pollination`); 3-card Selected Work grid; Morrow & Mint in-development preview; Experience timeline; compact Lab cards (`Quantum State Visualizer`, `Fake News & Stance Detection`); About with grouped technology map tied to projects; Contact section. |
 | `/projects/cognitive-cross-pollination` | Featured Solo Research | Uses `ProjectCaseStudyTemplate` + `AnalogyWalkthrough` (3-step reading order: Source Anchor -> Structural Skeleton -> Zero-Shot Transfer). |
 | `/projects/screenplay-generator` | Team Case Study | Uses `ProjectCaseStudyTemplate` + `ContinuityExamplePanel` (sample before/after screenplay comparison + tracked scene-state ledger). |
-| `/projects/floatchat` | Ocean Data Case Study | Uses `ProjectCaseStudyTemplate` + `OceanQueryDemoPanel` (ocean-data question, system response, sample float table, and screenshot placeholder frame). |
+| `/projects/floatchat` | Explainable Scientific Data Exploration | Uses `ProjectCaseStudyTemplate` + `OceanQueryDemoPanel` for the Indian Ocean Argo proof of concept. The sample shows a salinity estimate, a credible interval, and its provenance trail. |
 | `/projects/momentum` | Sustainability Platform | Uses `ProjectCaseStudyTemplate` + `PlatformOverviewPanel` (architecture flow, modules, and sample-labeled feature cards). |
 | `/projects/morrow-and-mint` | In-Development Showcase | Uses `ProjectCaseStudyTemplate` + `MorrowCarouselSection` (whimsical build journal + manual concept preview carousel for Café spending and Town ledger). |
+| `/projects/duende` | Solo Research | Uses `ProjectCaseStudyTemplate` for a narrative case study on adaptive beverage recommendations and proposed sensory simulation. The homepage links to it under Featured Solo Research. |
 
 ## Interaction & Layout Decisions
 
@@ -37,3 +38,5 @@ The portfolio follows an **illustrated field-notebook** aesthetic built on:
    - Missing screenshots render `IllustratedCover` inside `AssetFrame` with a visible placeholder stamp (`ILLUSTRATED PLACEHOLDER · ...` or `CONCEPT PREVIEW · IN DEVELOPMENT`).
    - Sample outputs, metrics, and ledger rows are visibly badged (`Sample Data ...` or `CONCEPT PREVIEW · SAMPLE DATA`).
    - Optional project and contact buttons are omitted from the DOM whenever their destination strings are empty (`getValidLinks`, `OptionalLinkButtons`, `ContactSection`). Contact currently shows GitHub and LinkedIn.
+
+The homepage Lab includes Quantum State Visualizer, Fake News & Stance Detection, Secret Msg, and BillTracker. Repository links appear on the Lab cards and case studies with configured URLs.

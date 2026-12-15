@@ -5,7 +5,7 @@ Guidance for coding agents and contributors working in this repository.
 ## Core Architecture Rules
 
 1. **Single Reusable Project Template**:
-   - All five project detail pages are served through `src/app/projects/[slug]/page.tsx` using `ProjectCaseStudyTemplate` (`src/components/projects/ProjectCaseStudyTemplate.tsx`).
+   - All project detail pages are served through `src/app/projects/[slug]/page.tsx` using `ProjectCaseStudyTemplate` (`src/components/projects/ProjectCaseStudyTemplate.tsx`).
    - Do not duplicate page layouts per project; extend `ProjectShowcase` in `src/content/types.ts` and route specialized modules inside `ProjectCaseStudyTemplate`.
 
 2. **Content-Driven Editing**:

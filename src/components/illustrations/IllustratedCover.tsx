@@ -131,6 +131,21 @@ export function IllustratedCover({ kind, compact = false }: IllustratedCoverProp
         </svg>
       )}
 
+      {kind === "beverage-study" && (
+        <svg viewBox="0 0 640 300" className="h-full w-full" fill="none">
+          <rect width="640" height="300" fill="#F2E9D8" />
+          <rect x="116" y="42" width="408" height="216" fill="#FFFDF8" stroke="#181816" strokeWidth="2.5" />
+          <path d="M146 82H494M146 218H494M320 82V218" stroke="#181816" strokeOpacity=".25" />
+          <ellipse cx="228" cy="187" rx="67" ry="12" fill="#E3F0EE" stroke="#181816" strokeWidth="2.5" />
+          <path d="M269 132H281C304 132 301 163 274 163H264" stroke="#181816" strokeWidth="2.5" />
+          <path d="M180 126H276L267 167C265 180 253 187 228 187C203 187 191 180 189 167Z" fill="#0F5C5B" stroke="#181816" strokeWidth="2.5" />
+          <ellipse cx="228" cy="126" rx="48" ry="11" fill="#B56E1D" stroke="#181816" strokeWidth="2.5" />
+          <path d="M349 115H479M349 145H479M349 175H479" stroke="#181816" strokeOpacity=".35" strokeWidth="2" />
+          <path d="M349 115H439M349 145H405M349 175H458" stroke="#0F5C5B" strokeWidth="5" />
+          <path d="M220 105C212 96 229 94 222 86M239 105C231 96 248 94 241 86" stroke="#B56E1D" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      )}
+
       {kind === "morrow-cafe" && (
         <svg viewBox="0 0 640 300" className="h-full w-full" fill="none">
           <rect width="640" height="300" fill="#F8ECDA" />

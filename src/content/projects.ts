@@ -30,7 +30,7 @@ export const projects: ProjectEntry[] = [
       live: "",
       demo: "",
       paper: "",
-      repo: "",
+      repo: "https://github.com/abhinaya2006/Zeroshot-cognitive-cross-pollination",
     },
     sections: [
       {
@@ -171,20 +171,21 @@ export const projects: ProjectEntry[] = [
     slug: "floatchat",
     fieldCode: "FN-03 · OCEAN DATA",
     title: "FloatChat",
-    subtitle: "Conversational interface for querying global Argo ocean-profiling floats.",
+    subtitle: "Making ocean science accessible through conversational AI.",
     category: "selected-work",
     statusBadge: "Selected Work",
     role: "Full-Stack & Data Query Engineer",
-    timeline: "Case Study",
+    timeline: "Proof of concept · Indian Ocean Argo data",
     teamContext: "Oceanographic Data Interface",
     summary:
-      "An intuitive query assistant that turns plain-English oceanography questions into reproducible filters over Argo float profiles—surfacing temperature, salinity, and depth trajectories without requiring NetCDF scripting.",
+      "FloatChat helps people explore Argo ocean observations in plain language. It combines geospatial retrieval, specialized agents, and statistical analysis so users can see what the data suggests, how uncertain the estimate is, and which records support it.",
     highlights: [
-      "Translates regional and seasonal questions into bounded spatial/temporal queries.",
-      "Pairs natural-language summaries with inspectable float IDs and depth slices.",
-      "Includes a dedicated frame for live map and profile chart screenshots.",
+      "Geo-RAG combines semantic search with geographic and time filters.",
+      "Specialized agents interpret questions, retrieve records, generate SQL, validate data, and prepare visualizations.",
+      "Bayesian analysis expresses uncertainty, while a provenance trail shows where answers came from.",
+      "An educational comic library explains ocean concepts through visual storytelling.",
     ],
-    technologies: ["Python", "SQL / Geospatial", "RAG", "TypeScript", "Interactive Charts"],
+    technologies: ["Python", "NetCDF", "PostgreSQL / PostGIS", "Geo-RAG", "Bayesian Analysis"],
     coverKind: "ocean-floats",
     asset: {
       src: "",
@@ -201,14 +202,21 @@ export const projects: ProjectEntry[] = [
       {
         heading: "Making Argo Profiles Approachable",
         body: [
-          "Oceanographic datasets like Argo contain millions of vertical temperature and salinity profiles, yet exploring them usually requires downloading gigabytes of NetCDF files and writing custom slicing scripts.",
-          "FloatChat bridges that gap: users ask plain questions about a basin, depth band, or anomaly window, and the interface returns both a grounded synthesis and the exact float records behind it.",
+          "Argo float profiles record measurements such as temperature, salinity, and pressure. Working with the underlying NetCDF files can require programming and specialized tools.",
+          "The proof of concept focuses on the Indian Ocean. Researchers, educators, and students can ask a question in plain language and review the query filters and the records behind the answer.",
         ],
       },
       {
-        heading: "Grounded Verification",
+        heading: "From Question to Evidence",
         body: [
-          "Every natural-language answer displays the exact query constraints and sample float telemetry beside the response so researchers can trust—or refine—the underlying slice.",
+          "The pipeline separates data preparation, query interpretation, geospatial retrieval, scientific validation, and presentation. Float IDs, coordinates, timestamps, and quality-control flags provide context for interpreting the result.",
+          "The provenance trail makes retrieval and processing decisions visible. Credible intervals express uncertainty in estimates, and the number of contributing floats helps readers assess how much of a region the sample represents.",
+        ],
+      },
+      {
+        heading: "Next Research Questions",
+        body: [
+          "Evaluate how reliably the system resolves ambiguous place names, retrieves relevant records, and communicates missing data and uncertainty. Future work includes custom NetCDF uploads, additional ocean data sources, and benchmarking retrieval accuracy and user comprehension.",
         ],
       },
     ],
@@ -216,38 +224,24 @@ export const projects: ProjectEntry[] = [
       kind: "ocean-query-demo",
       sectionTitle: "Ocean-Data Question & System Response",
       sectionSubtitle:
-        "Representative sample interaction showing the natural-language prompt, applied filters, and structured float readout alongside the screenshot placeholder frame.",
+        "Illustrative output from the prototype. The figures have not been independently validated as scientific results.",
       demo: {
         sampleBadge: "Sample Data · Representative Argo Query",
         question:
-          "Compare upper-200m salinity and mixed-layer temperature anomalies in the Bay of Bengal across post-monsoon floats.",
+          "What was the salinity in the Arabian Sea on August 22, 2025?",
         filtersApplied: [
-          "Basin: Bay of Bengal (8°N–20°N, 82°E–94°E)",
-          "Depth: 0–200 dbar",
-          "Window: Oct–Nov sample slice",
+          "Region: Arabian Sea",
+          "Date: August 22, 2025",
+          "Variable: Salinity",
         ],
-        responseHeadline: "Strong surface freshening observed in northern plume tracks",
+        responseHeadline: "Estimated salinity in the retrieved sample",
         responseBody:
-          "Across the sampled post-monsoon profiles, near-surface salinity (0–30 dbar) drops by 1.4–2.1 PSU north of 15°N due to river discharge stratification, locking warmer subsurface layers around 45–80 dbar beneath a sharp halocline.",
-        sampleReadings: [
-          {
-            floatId: "WMO-2902271",
-            region: "17.4°N, 88.1°E",
-            depth: "15 dbar",
-            reading: "29.1°C · 31.8 PSU",
-          },
-          {
-            floatId: "WMO-2902284",
-            region: "13.2°N, 86.5°E",
-            depth: "60 dbar",
-            reading: "27.8°C · 34.4 PSU",
-          },
-          {
-            floatId: "WMO-2902309",
-            region: "10.6°N, 90.2°E",
-            depth: "150 dbar",
-            reading: "19.4°C · 35.0 PSU",
-          },
+          "The prototype estimated a mean of 35.08 PSU, with a 95% credible interval of 35.04–35.11 PSU, from 508 observations contributed by one float.",
+        provenanceSteps: [
+          "The query agent extracted the region, date, and measured variable.",
+          "Geo-RAG retrieved 10 candidate matches.",
+          "The SQL agent generated a structured database query.",
+          "Statistical analysis estimated the mean and its credible interval.",
         ],
       },
     },
@@ -280,7 +274,7 @@ export const projects: ProjectEntry[] = [
     links: {
       live: "",
       demo: "",
-      repo: "",
+      repo: "https://github.com/abhinaya2006/Momentum",
     },
     sections: [
       {
@@ -371,7 +365,7 @@ export const projects: ProjectEntry[] = [
     links: {
       live: "",
       demo: "",
-      repo: "",
+      repo: "https://github.com/abhinaya2006/Morrow-and-Mint",
     },
     sections: [
       {
@@ -451,15 +445,82 @@ export const projects: ProjectEntry[] = [
       },
     },
   },
+  {
+    slug: "duende",
+    fieldCode: "FN-06 · SOLO RESEARCH",
+    title: "Duende",
+    subtitle: "Understanding taste. Exploring possibilities.",
+    category: "featured-research",
+    statusBadge: "Research Project",
+    role: "Solo Researcher & Creator",
+    timeline: "Beverage discovery and sensory simulation",
+    teamContext: "Solo Project",
+    summary:
+      "Duende explores how evolving preferences, mood, regional drinking cultures, and food science can make beverage discovery more personal and reduce ingredient waste. It pairs adaptive recommendations with a What-If Simulator for exploring combinations before preparation.",
+    highlights: [
+      "Adaptive personalization considers long-term preferences, recent choices, and current mood.",
+      "The What-If Simulator estimates bitterness, sweetness, acidity, aroma, and body as ingredients or preparation methods change.",
+      "Regional knowledge accounts for drinking traditions, local ingredients, affordability, and available equipment in India and elsewhere.",
+      "An evolving taste profile learns from user feedback.",
+      "Safety-aware recommendations consider known allergens, dietary restrictions, estimated caffeine intake, and ingredient precautions.",
+      "Explanations show why a beverage is recommended and how preparation choices may affect the result.",
+      "Experimentation covers instant coffee, traditional household methods, and specialty brewing.",
+    ],
+    technologies: ["Lightweight ML", "Food-science models", "Contextual recommendation", "Knowledge retrieval"],
+    coverKind: "beverage-study",
+    asset: {
+      src: "",
+      alt: "Field-notebook illustration of a cup and notes on beverage characteristics",
+      caption: "Illustrated placeholder for the beverage recommendation and simulation research.",
+      placeholderNote: "ILLUSTRATED PLACEHOLDER · BEVERAGE RESEARCH",
+    },
+    links: { repo: "https://github.com/abhinaya2006/Duende" },
+    sections: [
+      {
+        heading: "The Problem",
+        body: [
+          "Taste changes with mood, habits, and circumstances. Beverage recommendations often miss those shifts, along with regional drinking habits, dietary restrictions, and which ingredients or equipment someone has on hand.",
+          "Trying an unfamiliar combination also takes time and can waste ingredients when the result falls short of expectations.",
+        ],
+      },
+      {
+        heading: "The Idea",
+        body: [
+          "Duende combines personalized recommendations with a predictive What-If Simulator. A user could find a drink suited to their current context, then explore how changes to ingredients, brewing methods, or preparation might affect it.",
+          "The taste profile is designed to adapt as the user makes choices and gives feedback. It draws on historical preferences, recent behavior, and current mood.",
+        ],
+      },
+      {
+        heading: "Technical Approach",
+        body: [
+          "The proposed architecture combines lightweight machine learning, deterministic food-science models, contextual recommendations, temporal preference modeling, and evidence-grounded retrieval.",
+          "The system would estimate a beverage’s sensory characteristics first, then assess how well those characteristics fit an individual’s preferences. A structured knowledge base drawing on scientific literature, regional sources, and verified ingredient information would help address limited beverage datasets.",
+        ],
+      },
+      {
+        heading: "Sustainability",
+        body: [
+          "The architecture prioritizes lightweight models, reusable simulation results, offline access, and limited dependence on large language models.",
+          "Virtual experimentation aims to reduce ingredient waste and help users work with locally available ingredients and the equipment they already own.",
+        ],
+      },
+      {
+        heading: "Research Direction",
+        body: [
+          "Duende investigates how recommendations that adapt over time and account for drinking culture can work with evidence-grounded sensory simulation under limited-data conditions.",
+          "The long-term goal is to extend the approach beyond coffee to a wider range of beverages.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectEntry | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-export function getFeaturedResearchProject(): ProjectEntry {
-  const featured = projects.find((project) => project.category === "featured-research");
-  return featured ?? projects[0];
+export function getFeaturedResearchProjects(): ProjectEntry[] {
+  return projects.filter((project) => project.category === "featured-research");
 }
 
 export function getSelectedWorkProjects(): ProjectEntry[] {

@@ -8,13 +8,14 @@
 - Created editable typed content modules under `src/content/` (`types.ts`, `site.ts`, `projects.ts`, `lab.ts`, `experience.ts`) plus optional link filtering (`src/lib/links.ts`).
 - Built shared layout and placeholder components (`SiteHeader`, `SiteFooter`, `OptionalLinkButtons`, `AssetFrame`, `IllustratedCover`).
 - Implemented the homepage (`/`) with split desk hero (`HeroDeskSection`, `IllustratedDesk`), Featured Research (`Zero-Shot Cognitive Cross-Pollination`), 3-card Selected Work grid (`Screenplay Generator`, `FloatChat`, `Momentum`), `Morrow & Mint` in-development preview, Experience timeline, compact Lab cards (`Quantum State Visualizer`, `Fake News & Stance Detection`), About with grouped technology map tied to projects, and Contact.
-- Implemented one reusable project template (`ProjectCaseStudyTemplate`) powering all five static-generated detail routes (`/projects/[slug]`) along with specialized modules (`AnalogyWalkthrough`, `ContinuityExamplePanel`, `OceanQueryDemoPanel`, `PlatformOverviewPanel`, `MorrowCarouselSection`).
+- Implemented one reusable project template (`ProjectCaseStudyTemplate`) powering all six statically generated detail routes (`/projects/[slug]`) and rendering the five existing specialized modules where configured.
+- Added Duende to Featured Solo Research and the case-study index. Its narrative case study uses the shared template, an illustrated beverage-study placeholder, and the existing optional-link behavior.
 - Authored `README.md`, `AGENTS.md`, `docs/PROJECT_OVERVIEW.md`, `docs/CODE_MAP.md`, and `docs/STATUS.md`.
 
 ## Intentional Placeholders & Pending Content
 
 - Project screenshots/diagrams (`asset.src` in `src/content/projects.ts`) are intentionally blank and display illustrated field-notebook placeholder covers until final assets are supplied.
-- Optional project links (`live`, `demo`, `paper`, `repo`) and the Contact email and resume fields are blank and render no buttons. Contact shows the supplied GitHub and LinkedIn profile links.
+- Optional project and Lab buttons are hidden when their URLs are blank. Contact shows GitHub and LinkedIn while Email and Resume remain hidden.
 - Sample data in `Screenplay Generator`, `FloatChat`, `Momentum`, and `Morrow & Mint` is explicitly badged as sample data or concept preview.
 
 ## Verification on December 15, 2026
@@ -39,4 +40,17 @@
 
 - Added the supplied GitHub and LinkedIn URLs in `src/content/site.ts`. The design and case-study placeholders were preserved.
 - Verified the Contact link destinations in the rendered HTML. External profile availability, physical mobile devices, and browsers other than Chrome were outside this check.
+
+### Duende follow-up
+
+- `npm run typecheck`, `npm run lint`, and `npm run build` passed. The updated production build prerendered the homepage and all six case studies.
+- Headless Chrome followed the Featured Solo Research link to `/projects/duende` at 390 px and 1440 px. The HTTP 200 response, title and headings, illustrated placeholder, hidden optional links, footer and related-project navigation, and absence of horizontal overflow and uncaught page errors passed.
+- The previous browser checks for the homepage and five existing case studies also passed against the updated production build.
+
+### FloatChat and repository links
+
+- Updated FloatChat to describe the Indian Ocean proof of concept, its explainable retrieval pipeline, and the prototype salinity example. The example labels the estimate and provenance trail as illustrative output.
+- Added repository buttons for Cognitive Cross-Pollination, Momentum, Morrow & Mint, Duende, and Quantum State Visualizer. Added Secret Msg and BillTracker to the Lab with their repository links.
+- Typecheck, lint, and production build passed. The standalone typecheck passed on rerun after the production build regenerated its Next.js types.
+- Chrome verified the FloatChat sample label, estimate, and four provenance steps, all seven configured repository destinations in the rendered HTML, and the existing portfolio routes at desktop and mobile widths. External repository availability was outside this check.
 - Updated `.gitignore` with sensitive-file exclusions (environment files, keys/certificates, credentials, `.npmrc`, local platform folders, logs) and expanded `README.md` with step-by-step **How to Run** instructions and `.gitignore` notes.
