@@ -1,0 +1,34 @@
+import { AboutSection } from "@/components/home/AboutSection";
+import { ContactSection } from "@/components/home/ContactSection";
+import { ExperienceSection } from "@/components/home/ExperienceSection";
+import { FeaturedResearchSection } from "@/components/home/FeaturedResearchSection";
+import { HeroDeskSection } from "@/components/home/HeroDeskSection";
+import { LabSection } from "@/components/home/LabSection";
+import { MorrowPreviewSection } from "@/components/home/MorrowPreviewSection";
+import { SelectedWorkSection } from "@/components/home/SelectedWorkSection";
+import { experienceTimeline, technologyMap } from "@/content/experience";
+import { labExperiments } from "@/content/lab";
+import {
+  getFeaturedResearchProject,
+  getInDevelopmentProject,
+  getSelectedWorkProjects,
+} from "@/content/projects";
+
+export default function HomePage() {
+  const featuredProject = getFeaturedResearchProject();
+  const selectedProjects = getSelectedWorkProjects();
+  const morrowProject = getInDevelopmentProject();
+
+  return (
+    <>
+      <HeroDeskSection />
+      <FeaturedResearchSection project={featuredProject} />
+      <SelectedWorkSection projects={selectedProjects} />
+      <MorrowPreviewSection project={morrowProject} />
+      <ExperienceSection items={experienceTimeline} />
+      <LabSection experiments={labExperiments} />
+      <AboutSection techGroups={technologyMap} />
+      <ContactSection />
+    </>
+  );
+}
