@@ -57,7 +57,7 @@ All copy, links, sample data, and asset slots live in `src/content/`:
 
 - `src/content/site.ts` — Site title, intro copy, desk hotspots, navigation, about principles, and contact links.
 - `src/content/projects.ts` — All six case study entries, optional links, placeholder captions, and interactive showcase data.
-- `src/content/lab.ts` — Compact Lab cards for Quantum State Visualizer, Fake News & Stance Detection, Secret Msg, and BillTracker.
+- `src/content/lab.ts` — Compact Lab cards for Quantum State Visualizer, Fake News & Stance Detection, and BillTracker.
 - `src/content/experience.ts` — Experience timeline entries and grouped technology map linked to projects.
 
 Leave optional link fields blank (`""`) to keep their action buttons hidden until real URLs exist. Leave `asset.src` blank (`""`) to display the intentional illustrated cover placeholder.

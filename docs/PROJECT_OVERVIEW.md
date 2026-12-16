@@ -39,4 +39,6 @@ The portfolio follows an **illustrated field-notebook** aesthetic built on:
    - Sample outputs, metrics, and ledger rows are visibly badged (`Sample Data ...` or `CONCEPT PREVIEW · SAMPLE DATA`).
    - Optional project and contact buttons are omitted from the DOM whenever their destination strings are empty (`getValidLinks`, `OptionalLinkButtons`, `ContactSection`). Contact currently shows GitHub and LinkedIn.
 
-The homepage Lab includes Quantum State Visualizer, Fake News & Stance Detection, Secret Msg, and BillTracker. Repository links appear on the Lab cards and case studies with configured URLs.
+The homepage Experience timeline opens with the Qualizeal AI Developer internship. Beyond Tech follows About and covers the Qualizeal outing and QE Conclave 2026. The outing story includes the optional Secret Messages repository link.
+
+The homepage Lab includes Quantum State Visualizer, Fake News & Stance Detection, and BillTracker. Repository links appear wherever a destination is configured.

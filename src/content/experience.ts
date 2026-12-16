@@ -1,6 +1,15 @@
-import type { ExperienceItem, TechGroup } from "@/content/types";
+import type { BeyondTechStory, ExperienceItem, TechGroup } from "@/content/types";
 
 export const experienceTimeline: ExperienceItem[] = [
+  {
+    id: "exp-qualizeal",
+    period: "Current Internship",
+    role: "AI Developer Intern",
+    organization: "Qualizeal",
+    summary:
+      "I work on Agentic QMentisAI, an AI-powered quality engineering platform. I work with webhooks from Jira and Azure DevOps (ADO) to connect events from those tools to automated workflows. I also work on retrieval-augmented generation (RAG) and AI agents to help AI features retrieve relevant context.",
+    tags: ["Jira Webhooks", "Azure DevOps Webhooks", "RAG", "AI Agents"],
+  },
   {
     id: "exp-research",
     period: "Current Focus",
@@ -27,6 +36,26 @@ export const experienceTimeline: ExperienceItem[] = [
     summary:
       "Designing tactile, accessible web experiences—pairing SVG illustration, crisp typography, and calm stateful interfaces.",
     tags: ["Next.js", "TypeScript", "Design Systems"],
+  },
+];
+
+export const beyondTechStories: BeyondTechStory[] = [
+  {
+    id: "qualizeal-team-outing",
+    title: "Team Outing Organizer & Anchor · Qualizeal",
+    summary:
+      "I helped organize a resort outing for nearly 120 colleagues, from planning the trip to running activities on the day. I was one of the main anchors for the games and built the Secret Messages website in one day so colleagues could share messages as part of the event.",
+    links: {
+      live: "https://secret-msg-orpin.vercel.app/",
+      repo: "https://github.com/abhinaya2006/Secret_msg",
+    },
+    linkLabels: { live: "Open Secret Messages", repo: "View Repository" },
+  },
+  {
+    id: "qe-conclave-testimonials",
+    title: "Testimonials Team Volunteer · QE Conclave 2026",
+    summary:
+      "I volunteered with the Testimonials Team, where I welcomed speakers from multiple companies, guided them to the testimonial room, and helped capture their perspectives on quality engineering. Speaking with people across the QE community taught me how to make guests feel comfortable and give them room to share their experiences.",
   },
 ];
 

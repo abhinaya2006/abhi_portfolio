@@ -30,16 +30,6 @@ export const labExperiments: LabExperiment[] = [
     },
   },
   {
-    id: "secret-msg",
-    fieldCode: "LAB-03",
-    title: "Secret Msg",
-    statusBadge: "One-Day Build",
-    summary: "A secret-message project built in one day for a fun night at a resort during a team outing.",
-    focusArea: "Team Outing",
-    technologies: [],
-    links: { repo: "https://github.com/abhinaya2006/Secret_msg" },
-  },
-  {
     id: "billtracker",
     fieldCode: "LAB-04",
     title: "BillTracker",
@@ -47,6 +37,6 @@ export const labExperiments: LabExperiment[] = [
     summary: "A tool I built for my roommates to track our electricity bills and see how much we’re paying.",
     focusArea: "Shared Household",
     technologies: [],
-    links: { repo: "https://github.com/abhinaya2006/billtracker" },
+    links: { live: "http://localhost:3000/" },
   },
 ];

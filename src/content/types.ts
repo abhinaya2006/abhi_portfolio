@@ -185,6 +185,14 @@ export interface ExperienceItem {
   tags: string[];
 }
 
+export interface BeyondTechStory {
+  id: string;
+  title: string;
+  summary: string;
+  links?: ProjectLinks;
+  linkLabels?: Partial<Record<keyof ProjectLinks, string>>;
+}
+
 export interface TechGroupItem {
   name: string;
   linkedProjects: Array<{

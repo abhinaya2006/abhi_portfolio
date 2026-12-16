@@ -53,4 +53,10 @@
 - Added repository buttons for Cognitive Cross-Pollination, Momentum, Morrow & Mint, Duende, and Quantum State Visualizer. Added Secret Msg and BillTracker to the Lab with their repository links.
 - Typecheck, lint, and production build passed. The standalone typecheck passed on rerun after the production build regenerated its Next.js types.
 - Chrome verified the FloatChat sample label, estimate, and four provenance steps, all seven configured repository destinations in the rendered HTML, and the existing portfolio routes at desktop and mobile widths. External repository availability was outside this check.
+
+### Qualizeal experience and Beyond Tech
+
+- Added the Qualizeal AI Developer internship to the Experience timeline, including work on Agentic QMentisAI, Jira and Azure DevOps webhooks, RAG, and AI agents.
+- Added Beyond Tech after About for the Qualizeal team outing and QE Conclave 2026. Moved Secret Messages from the Lab into the outing story and reused the supplied GitHub URL for its optional button.
+- Typecheck, lint, and the production build passed. Chrome verified the internship, both story cards, the Secret Messages link destination, placement after About, and the desktop and mobile layouts at 1440 px and 390 px.
 - Updated `.gitignore` with sensitive-file exclusions (environment files, keys/certificates, credentials, `.npmrc`, local platform folders, logs) and expanded `README.md` with step-by-step **How to Run** instructions and `.gitignore` notes.

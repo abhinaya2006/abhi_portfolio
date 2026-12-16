@@ -16,11 +16,11 @@ Exact inventory of routes, modules, components, and functions implemented in Pha
 
 | File | Responsibility | Exports |
 | --- | --- | --- |
-| `src/content/types.ts` | Shared TypeScript interfaces and union types for projects, showcases, lab, experience, and site config | `ProjectSlug`, `ProjectCategory`, `CoverIllustrationKind`, `ProjectLinks`, `ProjectAsset`, `AnalogyStep`, `ContinuityExample`, `OceanQueryDemo`, `PlatformFeature`, `PlatformOverview`, `BuildJournalEntry`, `ConceptCarouselSlide`, `MorrowShowcase`, `ProjectShowcase`, `ProjectSection`, `ProjectEntry`, `LabExperiment`, `ExperienceItem`, `TechGroupItem`, `TechGroup`, `DeskHotspot`, `NavItem`, `SiteConfig` |
+| `src/content/types.ts` | Shared TypeScript interfaces and union types for projects, showcases, lab, experience, and site config | `ProjectSlug`, `ProjectCategory`, `CoverIllustrationKind`, `ProjectLinks`, `ProjectAsset`, `AnalogyStep`, `ContinuityExample`, `OceanQueryDemo`, `PlatformFeature`, `PlatformOverview`, `BuildJournalEntry`, `ConceptCarouselSlide`, `MorrowShowcase`, `ProjectShowcase`, `ProjectSection`, `ProjectEntry`, `LabExperiment`, `ExperienceItem`, `BeyondTechStory`, `TechGroupItem`, `TechGroup`, `DeskHotspot`, `NavItem`, `SiteConfig` |
 | `src/content/site.ts` | Site metadata, navigation links, desk hotspots, about copy/principles, contact links | `siteConfig` |
 | `src/content/projects.ts` | All six case study entries and query helpers | `projects`, `getProjectBySlug`, `getFeaturedResearchProjects`, `getSelectedWorkProjects`, `getInDevelopmentProject`, `getAllProjectSlugs` |
 | `src/content/lab.ts` | Compact Lab card data | `labExperiments` |
-| `src/content/experience.ts` | Short experience timeline and grouped technology map tied to projects | `experienceTimeline`, `technologyMap` |
+| `src/content/experience.ts` | Experience timeline, Beyond Tech stories, and grouped technology map tied to projects | `experienceTimeline`, `beyondTechStories`, `technologyMap` |
 | `src/lib/links.ts` | Filters empty optional URLs and detects external hrefs | `ResolvedLink`, `getValidLinks`, `isExternalHref` |
 
 ## Components (`src/components/`)
@@ -29,7 +29,7 @@ Exact inventory of routes, modules, components, and functions implemented in Pha
 
 - `SiteHeader` (`src/components/layout/SiteHeader.tsx`) — Sticky header with brand mark, desktop links, and mobile menu toggle.
 - `SiteFooter` (`src/components/layout/SiteFooter.tsx`) — Footer with case-study and section links.
-- `OptionalLinkButtons` (`src/components/shared/OptionalLinkButtons.tsx`) — Renders buttons only for non-empty `ProjectLinks` values.
+- `OptionalLinkButtons` (`src/components/shared/OptionalLinkButtons.tsx`) — Renders buttons for non-empty `ProjectLinks` values and accepts custom labels.
 - `AssetFrame` (`src/components/shared/AssetFrame.tsx`) — Renders supplied `asset.src` image or falls back to `IllustratedCover` with placeholder badge and caption.
 - `IllustratedCover` (`src/components/illustrations/IllustratedCover.tsx`) — SVG field-notebook cover illustrations for `notebook-analogy`, `screenplay-script`, `ocean-floats`, `momentum-grid`, `morrow-cafe`, and `beverage-study`.
 
@@ -41,7 +41,8 @@ Exact inventory of routes, modules, components, and functions implemented in Pha
 - `SelectedWorkSection` (`src/components/home/SelectedWorkSection.tsx`) — 3-card grid (`Screenplay Generator`, `FloatChat`, `Momentum`).
 - `MorrowPreviewSection` (`src/components/home/MorrowPreviewSection.tsx`) — In-development preview card for `Morrow & Mint`.
 - `ExperienceSection` (`src/components/home/ExperienceSection.tsx`) — Vertical experience timeline.
-- `LabSection` (`src/components/home/LabSection.tsx`) — Compact cards for Quantum State Visualizer, Fake News & Stance Detection, Secret Msg, and BillTracker. Repository buttons come from the Lab content.
+- `LabSection` (`src/components/home/LabSection.tsx`) — Compact cards for Quantum State Visualizer, Fake News & Stance Detection, and BillTracker.
+- `BeyondTechSection` (`src/components/home/BeyondTechSection.tsx`) — Two story cards after About, with the optional Secret Messages project link in the outing card.
 - `AboutSection` (`src/components/home/AboutSection.tsx`) — Practice bio, working principles, and grouped technology map with project links.
 - `ContactSection` (`src/components/home/ContactSection.tsx`) — Contact copy and configured GitHub and LinkedIn links from `siteConfig.contact.links`. Blank destinations are hidden.
 

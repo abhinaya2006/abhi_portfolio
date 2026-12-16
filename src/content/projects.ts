@@ -27,7 +27,7 @@ export const projects: ProjectEntry[] = [
       placeholderNote: "ILLUSTRATED PLACEHOLDER · RESEARCH FIGURES PENDING",
     },
     links: {
-      live: "",
+      live: "https://zeroshot-cognitive-cross-pollinatio-sooty.vercel.app/",
       demo: "",
       paper: "",
       repo: "https://github.com/abhinaya2006/Zeroshot-cognitive-cross-pollination",
