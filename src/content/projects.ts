@@ -5,25 +5,26 @@ export const projects: ProjectEntry[] = [
     slug: "cognitive-cross-pollination",
     fieldCode: "FN-01 · SOLO RESEARCH",
     title: "Zero-Shot Cognitive Cross-Pollination",
-    subtitle: "Transferring structural insight across unrelated domains without fine-tuning examples.",
+    subtitle: "Breaking recommender filter bubbles by bridging familiar hobbies to distant scientific domains through zero-shot structural analogies.",
     category: "featured-research",
     statusBadge: "Featured Solo Research",
     role: "Sole Researcher & Systems Architect",
-    timeline: "Solo Research Study",
+    timeline: "Solo Research Study & Full-Stack Engine",
     teamContext: "Independent Solo Project",
     summary:
-      "An investigation and interactive framework for eliciting deep structural analogies between disparate knowledge domains in zero-shot settings—separating surface vocabulary from causal and relational skeletons.",
+      "A serendipity recommender and active-learning engine grounded in Gentner’s Structure-Mapping Theory and Conceptual Blending Theory. It measures semantic distance with local embeddings, uses language-model agents to explain distant scientific concepts through familiar hobbies, and tests understanding with rubric-graded micro-challenges. The pipeline requires no task-specific training.",
     highlights: [
-      "Separates surface domain nouns from reusable relational graphs before transfer.",
-      "Three-stage structured prompting order prevents premature metaphor drift.",
-      "Built for transparent step-by-step inspection rather than opaque one-shot answers.",
+      "Far-Band discovery uses local embeddings to find scientific concepts outside a learner’s usual interests.",
+      "Separate agents extract a relational schema and translate it into the learner’s hobby.",
+      "Rubric-graded challenges track how well learners apply the analogy, and an exponential moving average adapts future recommendations.",
+      "SQLite caches retrieval and model responses for repeat queries.",
     ],
-    technologies: ["LLM Reasoning", "Structured Prompting", "Python", "TypeScript", "Next.js"],
+    technologies: ["Python", "FastAPI", "Next.js", "TypeScript", "Tailwind CSS", "Groq (Llama 3.1)", "Sentence-Transformers (all-MiniLM-L6-v2)", "SQLite"],
     coverKind: "notebook-analogy",
     asset: {
       src: "",
       alt: "Illustrated field-notebook diagram showing cross-domain structural mapping",
-      caption: "Illustrated cover placeholder · Diagram figures will be swapped in once final paper graphics are exported.",
+      caption: "Illustrated placeholder for the seven-layer pipeline diagram, Far-Band vs. Near-Band comparison, and SQLite cache benchmarks.",
       placeholderNote: "ILLUSTRATED PLACEHOLDER · RESEARCH FIGURES PENDING",
     },
     links: {
@@ -36,15 +37,23 @@ export const projects: ProjectEntry[] = [
       {
         heading: "Research Question",
         body: [
-          "Language models often confuse superficial word overlap with genuine structural analogy. When asked to borrow a solution from ecology, architecture, or logistics for a software problem, naive zero-shot prompts usually produce poetic metaphors that break under operational constraints.",
-          "Zero-Shot Cognitive Cross-Pollination studies how an explicit three-step reading order—extracting a domain-neutral causal skeleton before re-instantiating it in a target field—produces testable hypotheses without needing few-shot pairs.",
+          "Similarity-based recommendations can keep learners within familiar topics. Distant topics offer more novelty, but they can be hard to understand without a familiar starting point.",
+          "Can a recommender balance surprise and comprehensibility by extracting how a scientific system works and rebuilding that explanation through a learner’s hobby? The project tests this through structured analogies and short problems that ask learners to apply what they understood.",
         ],
       },
       {
         heading: "Methodology & Design",
         body: [
-          "Rather than letting a single completion jump straight from source story to target advice, the pipeline isolates invariants (bottlenecks, feedback loops, resource decay) in an intermediate representation.",
-          "Below is the structured three-step walkthrough demonstrating the exact reading order used to inspect and validate a cross-domain transfer.",
+          "The FastAPI backend runs a seven-layer pipeline alongside a gamified Next.js dashboard. Discovery ranks Near-, Mid-, and Far-Band candidates using local all-MiniLM-L6-v2 embeddings, with a TF-IDF fallback. Retrieval grounds the chosen topic with material from Wikipedia, arXiv, or DuckDuckGo.",
+          "Structure Mapping uses an Abstractor to extract a domain-neutral JSON schema and a Translator to express it in the learner’s hobby. The Serendipity Evaluator scores unexpectedness × utility and retries with another candidate when the score falls below 0.40.",
+          "The last three layers generate a micro-challenge, grade it on a nine-point rubric, and update a 1.0–5.0 mastery estimate using an exponential moving average (α = 0.2). SQLite stores learner progress, XP, and streaks and caches retrieval and model responses.",
+        ],
+      },
+      {
+        heading: "Reported Prototype Benchmark Results",
+        body: [
+          "Across eight hobby categories, Far-Band selection reported a mean cosine distance of 0.78, a serendipity score of 0.65, analogy utility of 0.83, and 73.3% challenge success. The Academic prompt variant reported 0.88 utility and 85.0% challenge success. Across ten repeated runs per hobby, the reported standard deviation in semantic distance was 0.04.",
+          "In the reported cache comparison, end-to-end latency dropped from 4.82 s to 0.72 s on a SQLite cache hit, about an 85% reduction. Groq usage dropped from 2,450 tokens across three API calls to zero tokens on the cached run.",
         ],
       },
     ],
@@ -52,40 +61,40 @@ export const projects: ProjectEntry[] = [
       kind: "analogy-walkthrough",
       sectionTitle: "Interactive Analogy Walkthrough",
       sectionSubtitle:
-        "Follow the three-step reading order below to see how a biological foraging strategy maps onto distributed cache invalidation without task-specific training examples.",
+        "This illustrative walkthrough shows how the system connects baking bread to mycorrhizal networks without task-specific training examples.",
       steps: [
         {
           stepNumber: 1,
-          label: "Step 01 · Source Anchor",
-          title: "Extract the Source Mechanism",
-          domainTag: "Source: Mycelial Nutrient Routing",
+          label: "Step 01 · Discovery & Grounding",
+          title: "Discover & Ground a Far-Band Concept",
+          domainTag: "Baking Bread → Mycorrhizal Networks",
           summary:
-            "Observe how forest fungal networks balance exploration and pruning without a central planner.",
+            "Embed the learner’s interest in baking bread using all-MiniLM-L6-v2 and select a semantically distant concept. Retrieve source material about mycorrhizal networks before generating the analogy.",
           artifactText:
-            "Observed invariant: Hyphal tips reinforce pathways proportional to recent nutrient flow and allow idle branches to atrophy after a decay window—preventing dead routes from consuming transport capacity.",
-          takeaway: "Strip away biology terms; keep the feedback rule (reinforce on hit, decay on idle).",
+            "A similarity-based system might recommend cakes or pizza. The distance filter opens up ecology, and retrieval supplies facts for the next step.",
+          takeaway: "Choose a distant topic and ground it in retrieved material before mapping the analogy.",
         },
         {
           stepNumber: 2,
           label: "Step 02 · Structural Skeleton",
-          title: "Isolate the Domain-Neutral Graph",
-          domainTag: "Intermediate: Relational Schema",
+          title: "Extract the Domain-Neutral Schema",
+          domainTag: "Agent A · Abstractor",
           summary:
-            "Translate the mechanism into abstract constraints, failure modes, and invariants.",
+            "The Abstractor turns the source material into a JSON schema of entities, rules, and causal relationships.",
           artifactText:
-            "Relational mapping: [Producer Node] --(weighted edge, TTL)--> [Relay Edge] --(demand signal)--> [Consumer]. Constraint: Capacity is bounded; stale high-degree edges starve emerging high-value paths.",
-          takeaway: "Verify every node and constraint is preserved before naming the target domain.",
+            "The schema captures fungal threads, tree roots, carbon, and nutrients. It records how the system exchanges resources and how availability shapes those exchanges.",
+          takeaway: "Keep the relationships and rules the analogy needs to preserve.",
         },
         {
           stepNumber: 3,
-          label: "Step 03 · Zero-Shot Transfer",
-          title: "Instantiate in the Target Domain",
-          domainTag: "Target: Edge Cache Mesh",
+          label: "Step 03 · Transfer & Challenge",
+          title: "Translate the Analogy & Test Understanding",
+          domainTag: "Agent B · Translator",
           summary:
-            "Project the verified skeleton into distributed cache routing and emit concrete falsifiable checks.",
+            "The Translator builds the Flour-Sharing Net. Fungal threads become a shared pantry, trees become bakers, and carbon and phosphorus become flour and sugar.",
           artifactText:
-            "Transferred policy: Replace uniform TTLs with demand-weighted lease renewal. Edges serving burst reads extend leases dynamically; cold replicas shed keys early to free memory for hot regional shards.",
-          takeaway: "Produces an actionable engineering hypothesis plus a measurable hit-rate check.",
+            "After the analogy passes the serendipity check, the learner works through flour and sugar shortages across five bakers. The rubric grades rule application, contextual coherence, and analogical understanding, then updates the mastery estimate.",
+          takeaway: "Use the learner’s response to see how they apply the scientific concept.",
         },
       ],
     },

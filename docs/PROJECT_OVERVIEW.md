@@ -13,7 +13,7 @@ The portfolio follows an **illustrated field-notebook** aesthetic built on:
 | Route | Role | Key Structure & Contents |
 | --- | --- | --- |
 | `/` | Homepage | Split desk hero (intro left, illustrated desk right on desktop; intro then desk on mobile) with links from the notebook, ocean chart, and miniature café; Featured Research (`Zero-Shot Cognitive Cross-Pollination`); 3-card Selected Work grid; Morrow & Mint in-development preview; Experience timeline; compact Lab cards (`Quantum State Visualizer`, `Fake News & Stance Detection`); About with grouped technology map tied to projects; Contact section. |
-| `/projects/cognitive-cross-pollination` | Featured Solo Research | Uses `ProjectCaseStudyTemplate` + `AnalogyWalkthrough` (3-step reading order: Source Anchor -> Structural Skeleton -> Zero-Shot Transfer). |
+| `/projects/cognitive-cross-pollination` | Featured Solo Research | Uses `ProjectCaseStudyTemplate` and `AnalogyWalkthrough`. The three steps cover discovery and grounding, the structural skeleton, and transfer and challenge. The case study also describes the seven-layer pipeline and reported prototype benchmarks. |
 | `/projects/screenplay-generator` | Team Case Study | Uses `ProjectCaseStudyTemplate` + `ContinuityExamplePanel` (sample before/after screenplay comparison + tracked scene-state ledger). |
 | `/projects/floatchat` | Explainable Scientific Data Exploration | Uses `ProjectCaseStudyTemplate` + `OceanQueryDemoPanel` for the Indian Ocean Argo proof of concept. The sample shows a salinity estimate, a credible interval, and its provenance trail. |
 | `/projects/momentum` | Sustainability Platform | Uses `ProjectCaseStudyTemplate` + `PlatformOverviewPanel` (architecture flow, modules, and sample-labeled feature cards). |
